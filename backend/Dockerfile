@@ -1,17 +1,19 @@
-FROM php:8.1-fpm
-WORKDIR .
-RUN apt-get update && apt-get install -y \
-    curl \
-    libicu-dev \
-    libpq-dev \
-    libzip-dev \
-    && docker-php-ext-install -j$(nproc) intl pdo pdo_mysql zip
+FROM composer:2.7 AS composer
 
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-COPY . .
+FROM php:8.1-fpm-bookworm
+WORKDIR /var/www
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libicu-dev libpq-dev libzip-dev unzip \
+    && docker-php-ext-install -j"$(nproc)" intl pdo pdo_mysql zip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=composer:2.7 /usr/bin/composer /usr/local/bin/composer
+
+COPY --chown=www-data:www-data . .
 RUN composer install --prefer-dist --no-progress --no-interaction
 
+USER www-data
+
 EXPOSE 8081
-CMD php -S 0.0.0.0:8081 -t public/
-
-
+CMD ["php", "-S", "0.0.0.0:8081", "-t", "public"]

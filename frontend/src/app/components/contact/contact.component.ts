@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, ElementRef, OnInit} from '@angular/core';
+import {AfterViewInit, Component, ElementRef} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 
 @Component({
@@ -6,10 +6,11 @@ import {FormControl, FormGroup, Validators} from "@angular/forms";
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.scss']
 })
-export class ContactComponent implements OnInit, AfterViewInit {
+export class ContactComponent implements AfterViewInit {
 
   form: FormGroup;
   success = false;
+
   public constructor(private elementRef: ElementRef) {
     this.form = new FormGroup({
       name: new FormControl('', Validators.required),
@@ -20,19 +21,16 @@ export class ContactComponent implements OnInit, AfterViewInit {
 
   public send(): void {
     this.form.markAllAsTouched();
-    if(this.form.valid) {
+    if (this.form.valid) {
       this.success = true;
     }
   }
 
-  public ngOnInit() {
-  }
-
-  public ngAfterViewInit() {
+  public ngAfterViewInit(): void {
     this.elementRef.nativeElement.ownerDocument.body.style.backgroundColor = '#F2F7F9';
   }
 
-  public openItinerary() {
-    window.open('https://goo.gl/maps/85BtU8D2nfG9nQgf9', '_blank');
+  public openItinerary(): void {
+    window.open('https://goo.gl/maps/85BtU8D2nfG9nQgf9', '_blank', 'noopener');
   }
 }

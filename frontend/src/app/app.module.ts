@@ -14,6 +14,8 @@ import {ReactiveFormsModule} from "@angular/forms";
 import {registerLocaleData} from "@angular/common";
 import localeFr from '@angular/common/locales/fr';
 import { ProductsComponent } from './components/products/products.component';
+import { ProductCardComponent } from './components/product-card/product-card.component';
+import { PromiseComponent } from './components/promise/promise.component';
 
 
 registerLocaleData(localeFr, 'fr');
@@ -28,7 +30,9 @@ registerLocaleData(localeFr, 'fr');
     CartComponent,
     OrderComponent,
     ThanksComponent,
-    ProductsComponent
+    ProductsComponent,
+    ProductCardComponent,
+    PromiseComponent
   ],
   imports: [
     BrowserModule,

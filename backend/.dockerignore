@@ -1,0 +1,10 @@
+.env
+.env.local
+.env.*.local
+var/
+vendor/
+.git/
+.gitignore
+Dockerfile
+.dockerignore
+*.log

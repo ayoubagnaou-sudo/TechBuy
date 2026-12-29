@@ -20,27 +20,23 @@ export class CategoryComponent implements OnInit, OnDestroy, AfterViewInit {
   public constructor(private title: Title, private api: ApiService, private route: ActivatedRoute, private router: Router, private elementRef: ElementRef) {
   }
 
-  public ngOnInit() {
+  public ngOnInit(): void {
     this.subscription = this.route.params.subscribe(params => {
-      this.api.getCategory(params['id']).then((category: Category|Response) => {
-        if((category as Response)?.status === 404) {
-          this.router.navigate(['/']);
-          return ;
-        }
-        this.category = category as Category;
-        this.title.setTitle((category as Category).name + ' - Tech & Buy');
-        // @ts-ignore
-        this.products = category.products;
-      });
+      this.api.getCategory(Number(params['id']))
+        .then((category: Category) => {
+          this.category = category;
+          this.title.setTitle(`${category.name} - Tech & Buy`);
+          this.products = category.products;
+        })
+        .catch(() => this.router.navigate(['/']));
     });
   }
 
-  public ngOnDestroy() {
+  public ngOnDestroy(): void {
     this.subscription?.unsubscribe();
   }
 
-  public ngAfterViewInit() {
+  public ngAfterViewInit(): void {
     this.elementRef.nativeElement.ownerDocument.body.style.backgroundColor = 'white';
   }
-
 }

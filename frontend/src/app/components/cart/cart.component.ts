@@ -10,15 +10,17 @@ import {ApiService} from "../../services/api.service";
   styleUrls: ['./cart.component.scss']
 })
 export class CartComponent implements OnInit, AfterViewInit {
+  public static readonly SERVICE_FEE = 7.99;
 
+  public readonly serviceFee = CartComponent.SERVICE_FEE;
   public products: Product[] = [];
   public otherProducts: Product[] = [];
 
-  constructor(private api: ApiService, private cart: CartService,private elementRef: ElementRef, private title: Title) {
+  constructor(private api: ApiService, private cart: CartService, private elementRef: ElementRef, private title: Title) {
     this.title.setTitle('Mon panier - Tech & Buy');
   }
 
-  ngAfterViewInit() {
+  ngAfterViewInit(): void {
     this.elementRef.nativeElement.ownerDocument.body.style.backgroundColor = '#F2F7F9';
   }
 
@@ -34,9 +36,10 @@ export class CartComponent implements OnInit, AfterViewInit {
     this.products = this.cart.removeProductFromCart(product);
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.products = this.cart.getCart();
-    this.api.getBestProducts().then(products => this.otherProducts = products);
+    this.api.getBestProducts()
+      .then(products => this.otherProducts = products)
+      .catch(() => this.otherProducts = []);
   }
-
 }

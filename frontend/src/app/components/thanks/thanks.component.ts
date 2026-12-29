@@ -9,11 +9,10 @@ import {Title} from "@angular/platform-browser";
 export class ThanksComponent implements AfterViewInit {
 
   constructor(private title: Title, private elementRef: ElementRef) {
-    this.title.setTitle('Une erreur est survenue - Tech & Buy');
+    this.title.setTitle('Commande confirmée - Tech & Buy');
   }
 
-  public ngAfterViewInit() {
+  public ngAfterViewInit(): void {
     this.elementRef.nativeElement.ownerDocument.body.style.backgroundColor = '#F2F7F9';
   }
-
 }

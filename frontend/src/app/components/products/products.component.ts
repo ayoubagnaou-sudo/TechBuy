@@ -2,7 +2,6 @@ import {AfterViewInit, Component, ElementRef, OnInit} from '@angular/core';
 import {Category} from "../../models/category.model";
 import {Title} from "@angular/platform-browser";
 import {ApiService} from "../../services/api.service";
-import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-products',
@@ -12,18 +11,17 @@ import {Router} from "@angular/router";
 export class ProductsComponent implements OnInit, AfterViewInit {
   categories: Category[] = [];
 
-  public constructor(private title: Title, private api: ApiService, private router: Router, private elementRef: ElementRef) {
+  public constructor(private title: Title, private api: ApiService, private elementRef: ElementRef) {
   }
 
-  public ngOnInit() {
+  public ngOnInit(): void {
     this.title.setTitle('Tous nos produits - Tech & Buy');
-    this.api.getCategories().then((categories: Category[]) => {
-      this.categories = categories;
-    });
+    this.api.getCategories()
+      .then((categories: Category[]) => this.categories = categories)
+      .catch(() => this.categories = []);
   }
 
-  public ngAfterViewInit() {
+  public ngAfterViewInit(): void {
     this.elementRef.nativeElement.ownerDocument.body.style.backgroundColor = 'white';
   }
-
 }

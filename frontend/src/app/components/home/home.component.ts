@@ -17,13 +17,16 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.title.setTitle('Accueil - Tech & Buy');
   }
 
-  public ngOnInit() {
-    this.api.getBestProducts().then(products => this.bestProducts = products);
-    this.api.getSuggestedProducts().then(products => this.suggestedProducts = products);
+  public ngOnInit(): void {
+    this.api.getBestProducts()
+      .then(products => this.bestProducts = products)
+      .catch(() => this.bestProducts = []);
+    this.api.getSuggestedProducts()
+      .then(products => this.suggestedProducts = products)
+      .catch(() => this.suggestedProducts = []);
   }
 
-  public ngAfterViewInit() {
+  public ngAfterViewInit(): void {
     this.elementRef.nativeElement.ownerDocument.body.style.backgroundColor = 'white';
   }
-
 }

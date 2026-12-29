@@ -42,10 +42,18 @@ input[type="text"], input[type="email"], textarea {
   border: 1px solid #828282;
   border-radius: 3px;
   display: block;
-  width: 100%;
+  width: 280px;
   height: 45px;
   color: #4F5354;
-  width: 280px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 label {

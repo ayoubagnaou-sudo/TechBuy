@@ -14,8 +14,10 @@ export class AppComponent implements OnInit{
 
   public constructor(private title: Title, private api: ApiService) {
   }
-  public ngOnInit() {
+  public ngOnInit(): void {
     this.title.setTitle('Tech & Buy');
-    this.api.getCategories().then(categories => this.categories = categories);
+    this.api.getCategories()
+      .then(categories => this.categories = categories)
+      .catch(() => this.categories = []);
   }
 }
