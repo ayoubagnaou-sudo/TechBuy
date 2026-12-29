@@ -10,8 +10,10 @@ RUN apt-get update \
 
 COPY --from=composer:2.7 /usr/bin/composer /usr/local/bin/composer
 
-COPY --chown=www-data:www-data . .
-RUN composer install --prefer-dist --no-progress --no-interaction
+COPY --chown=www-data:www-data composer.json composer.lock symfony.lock ./
+COPY --chown=www-data:www-data bin config migrations public src templates ./
+RUN composer install --prefer-dist --no-progress --no-interaction --no-scripts \
+    && mkdir -p var && chown www-data:www-data var
 
 USER www-data
 
